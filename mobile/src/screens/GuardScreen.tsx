@@ -10,7 +10,7 @@ import { useAuthorization } from "../utils/useAuthorization";
 import { useMobileWallet } from "../utils/useMobileWallet";
 
 // Set at build time: EXPO_PUBLIC_BACKEND_URL=https://<deployed backend> for the judges' APK.
-// Default works on a USB-connected phone after `adb reverse tcp:8787 tcp:8787`.
+// Release builds read it from mobile/.env; for a USB-connected phone use .env.local + `adb reverse tcp:8787 tcp:8787`.
 const BACKEND_URL = (process.env.EXPO_PUBLIC_BACKEND_URL ?? "http://localhost:8787").replace(/\/+$/, "");
 const RPC_URL = process.env.EXPO_PUBLIC_RPC_URL ?? "https://api.devnet.solana.com";
 

@@ -13,6 +13,7 @@ import {
 import { agentTransferIx, fetchVault, recordBlockIx, sendAndPoll } from "./vault.js";
 import { analyze, REASON } from "./risk.js";
 import { history, llmJson, logVerdict, scamIntel, speak } from "./integrations.js";
+import { landingHtml } from "./landing.js";
 
 const conn = new Connection(process.env.RPC_URL ?? "https://api.devnet.solana.com", "confirmed");
 // Agent key: AGENT_SECRET_KEY (the keypair file's JSON array, for hosts like Render) or a keypair file.
@@ -34,6 +35,7 @@ const wrap = (fn: express.RequestHandler): express.RequestHandler => async (req,
   }
 };
 
+app.get("/", (_req, res) => res.type("html").send(landingHtml));
 app.get("/health", (_req, res) => res.json({ ok: true, agent: agent.publicKey.toBase58() }));
 
 app.get("/vault/:owner", wrap(async (req, res) => {

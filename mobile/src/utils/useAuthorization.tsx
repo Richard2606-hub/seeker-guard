@@ -98,7 +98,7 @@ async function persistAuthorization(
 
 export const APP_IDENTITY = {
   name: "SeekerGuard",
-  uri: "https://fakedomain.com",
+  uri: "https://github.com/Richard2606-hub/seeker-guard",
 };
 
 export function useAuthorization() {
