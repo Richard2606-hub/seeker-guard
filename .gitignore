@@ -1,0 +1,18 @@
+target/
+node_modules/
+.anchor/
+agent/.env
+agent/agent.json
+*.keypair.json
+agent/test-*.json
+# Generated native projects (recreate with `npx expo prebuild`)
+mobile/android/
+mobile/ios/
+# Demo working files (final video is demo/seekerguard-demo.mp4)
+demo/raw/
+demo/build/
+*.apk
+# Private planning doc
+*Project Proposal*.pdf
+mobile-addon/
+mobile/screenshots/
