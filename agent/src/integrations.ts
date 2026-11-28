@@ -68,7 +68,7 @@ let scamCache: { addresses: Set<string>; domains: Set<string>; at: number } = {
 
 export async function scamIntel() {
   const fresh = Date.now() - scamCache.at < 30 * 60_000;
-  const sources = env("SCAM_SOURCES").split(",").map((s) => s.trim()).filter(Boolean);
+  const sources = (env("SCAM_SOURCES") || "https://raw.githubusercontent.com/phantom/blocklist/master/blocklist.yaml").split(",").map((s) => s.trim()).filter(Boolean);
   if (fresh || !env("FIRECRAWL_API_KEY") || sources.length === 0) return scamCache;
 
   const addresses = new Set<string>();
