@@ -7,6 +7,8 @@ SeekerGuard is a phone-controlled guard vault for AI agents that spend crypto on
 > Built during the Dev3pack Global Hackathon (27–29 Nov 2026).
 
 **Demo video (1 min 43 s):** [`demo/seekerguard-demo.mp4`](demo/seekerguard-demo.mp4), recorded on a real Android phone against devnet.
+**Live demo:** [seeker-guard.vercel.app](https://seeker-guard.vercel.app): try the agent's risk check in a browser.
+**Android APK:** [SeekerGuard-v1.0.0.apk](https://github.com/Richard2606-hub/seeker-guard/releases/download/v1.0.0/SeekerGuard-v1.0.0.apk) (arm64 phones and x86_64 emulators; set your wallet to devnet).
 
 ## Why
 
@@ -95,7 +97,7 @@ npx expo prebuild --platform android
 cd android && ./gradlew assembleRelease   # APK in app/build/outputs/apk/release/
 ```
 
-The app talks to `EXPO_PUBLIC_BACKEND_URL` (default `http://localhost:8787`). On a USB-connected phone, run `adb reverse tcp:8787 tcp:8787`; for a standalone APK, set the variable to a public deployment of the backend before building. Tested on Android 13 with Solflare on devnet.
+The app talks to `EXPO_PUBLIC_BACKEND_URL`, set in [`mobile/.env`](mobile/.env) to the live backend. To test against a local backend, put `EXPO_PUBLIC_BACKEND_URL=http://localhost:8787` in `mobile/.env.local` and run `adb reverse tcp:8787 tcp:8787`. Tested on Android 13 with Solflare on devnet.
 
 ## Roadmap
 
