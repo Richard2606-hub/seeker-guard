@@ -84,7 +84,7 @@ Endpoints: `GET /health`, `GET /vault/:owner`, `POST /intent`, `POST /analyze`, 
 Checks: `npm run llm-check` (Gemini), `npm run intel-check` (Firecrawl), `npm run devnet-test` (end-to-end on devnet).
 Supabase: run [`supabase/schema.sql`](supabase/schema.sql) in the SQL editor.
 
-Deploy: [`render.yaml`](render.yaml) is a Render Blueprint for the backend. Render asks for the secrets during setup; `AGENT_SECRET_KEY` is the contents of `agent.json` (the JSON array).
+Deploy (free): import the repo on Vercel with **Root Directory `agent`**; Vercel runs the exported Express app with zero configuration. Add the variables from `.env.example` in the project settings, plus `AGENT_SECRET_KEY` = the contents of `agent.json` (the JSON array). [`render.yaml`](render.yaml) is an alternative Render Blueprint.
 
 ### 3. Android app
 

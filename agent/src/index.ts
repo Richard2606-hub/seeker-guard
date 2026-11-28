@@ -133,8 +133,13 @@ app.get("/speak", voiceHandler);
 
 app.get("/history/:owner", wrap(async (req, res) => res.json(await history(req.params.owner))));
 
-const port = Number(process.env.PORT ?? 8787);
-app.listen(port, () => {
-  console.log(`SeekerGuard agent on :${port} — agent key ${agent.publicKey.toBase58()}`);
-  scamIntel().catch((e) => console.warn("Scam intel warm-up failed", e)); // load Firecrawl lists before the first request
-});
+// On Vercel the platform serves the exported app; locally (and on any plain Node host) we listen.
+if (!process.env.VERCEL) {
+  const port = Number(process.env.PORT ?? 8787);
+  app.listen(port, () => {
+    console.log(`SeekerGuard agent on :${port} — agent key ${agent.publicKey.toBase58()}`);
+    scamIntel().catch((e) => console.warn("Scam intel warm-up failed", e)); // load Firecrawl lists before the first request
+  });
+}
+
+export default app;
