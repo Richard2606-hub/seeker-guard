@@ -1,0 +1,40 @@
+# One-click deploy of the agent backend on Render (Dashboard → New → Blueprint → this repo).
+# Secrets are marked sync:false: Render asks you to paste them during setup; they never live in git.
+services:
+  - type: web
+    name: seekerguard-agent
+    runtime: node
+    rootDir: agent
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: RPC_URL
+        value: https://api.devnet.solana.com
+      - key: PROGRAM_ID
+        value: 49mzUyvcQJFJjTfTp9GSkhA6X7zTYjLWgm92AaSRuLkw
+      - key: LLM_BASE_URL
+        value: https://generativelanguage.googleapis.com/v1beta/openai
+      - key: LLM_MODEL
+        value: gemini-3.5-flash-lite
+      - key: LLM_FALLBACK_MODELS
+        value: gemini-3.1-flash-lite,gemini-3.8-flash
+      - key: SCAM_SOURCES
+        value: https://raw.githubusercontent.com/phantom/blocklist/master/blocklist.yaml
+      - key: ELEVENLABS_VOICE_ID
+        value: 21m00Tcm4TlvDq8ikWAM
+      - key: ELEVENLABS_MODEL_ID
+        value: eleven_flash_v2_5
+      - key: AGENT_SECRET_KEY
+        sync: false
+      - key: LLM_API_KEY
+        sync: false
+      - key: FIRECRAWL_API_KEY
+        sync: false
+      - key: ELEVENLABS_API_KEY
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false

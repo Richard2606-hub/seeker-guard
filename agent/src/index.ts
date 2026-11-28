@@ -15,8 +15,9 @@ import { analyze, REASON } from "./risk.js";
 import { history, llmJson, logVerdict, scamIntel, speak } from "./integrations.js";
 
 const conn = new Connection(process.env.RPC_URL ?? "https://api.devnet.solana.com", "confirmed");
+// Agent key: AGENT_SECRET_KEY (the keypair file's JSON array, for hosts like Render) or a keypair file.
 const agent = Keypair.fromSecretKey(
-  Uint8Array.from(JSON.parse(readFileSync(process.env.AGENT_KEYPAIR_PATH ?? "./agent.json", "utf8")))
+  Uint8Array.from(JSON.parse(process.env.AGENT_SECRET_KEY || readFileSync(process.env.AGENT_KEYPAIR_PATH ?? "./agent.json", "utf8")))
 );
 
 const app = express();
